@@ -98,6 +98,17 @@ const coldBrewItems = [
   },
 ];
 
+const reserveMenuImages = [
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_01_cover.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_02_childhood-clarified.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_03_bubblegum-babe.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_04_strawberry-cheesecake.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_05_golden-theory.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_06_raw-mango-riot.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_07_ruby-ritual.svg",
+  "/GROOV_HQ_Reserve_Menu/GROOV_HQ_Reserve_Menu_08_sakura-theory.svg",
+];
+
 const paperTextureStyle = {
   backgroundColor: "#E8DFCF",
   backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.18'/%3E%3C/svg%3E"), linear-gradient(160deg, #EDE5D5 0%, #DFD4C0 55%, #EAE1D0 100%)`,
@@ -496,11 +507,19 @@ export default function MenuPage() {
       {/* Section 2: RESERVE */}
       <section
         id="reserve"
-        className="flex min-h-[60dvh] w-full max-w-[430px] flex-col items-center justify-center border-t border-black/10 px-4 py-16"
+        className="flex w-full max-w-[430px] flex-col gap-0 p-0"
       >
-        <h2 className="font-display text-lg font-bold tracking-[0.18em] text-[#3B1A0D]">
-          RESERVE
-        </h2>
+        {reserveMenuImages.map((src, index) => (
+          <Image
+            key={src}
+            src={src}
+            alt={`GROOV HQ Reserve Menu ${index + 1}`}
+            width={1933}
+            height={2576}
+            unoptimized
+            className="block h-auto w-full select-none pointer-events-none"
+          />
+        ))}
       </section>
 
       {/* Section 3: FOOD */}
