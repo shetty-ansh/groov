@@ -1,7 +1,8 @@
 import Image from "next/image";
 import groovTextImg from "../../public/GROOV DISK.png";
-import groovSpecialImg from "../../public/DRINKS_GROOVSPECIAL.png";
+import groovBiscoffImg from "../../public/GROOV_LOTUS_BISCOFF.png";
 import groovMatchaHeroImg from "../../public/GROOV_MATCHA_HERO.png";
+import groovColdBrewImg from "../../public/GROOV_COLD_BREW.png";
 
 const icedBrewItems = [
   {
@@ -32,7 +33,7 @@ const icedBrewItems = [
   {
     name: "Biscoff Iced Lattee",
     description: "Iced latte with rich, caramelised Biscoff.",
-    price: "₹295",
+    price: "₹335",
   },
 ];
 
@@ -69,6 +70,31 @@ const matchaFlavours = [
     name: "Coconut Cloud Matcha",
     description: "ceremonial matcha cloud, sweet coconut water, ice",
     price: "₹335",
+  },
+];
+
+const coldBrewItems = [
+  {
+    name: "House Cold brew",
+    description: "Smooth, cold brew over ice.",
+    price: "₹235",
+  },
+  {
+    name: "Yuzu Cold Brew Tonic",
+    description: "Cold brew with tonic and a citrus kick.",
+    price: "₹295",
+  },
+  {
+    name: "Mont Blanc",
+    description:
+      "Cold brew topped with velvety house foam and a hint of fresh orange zest",
+    price: "₹295",
+  },
+  {
+    name: "Fridge Cigarette",
+    description:
+      "A fizzy blend of Diet Coke, bold cold brew and fresh lime juice",
+    price: "₹285",
   },
 ];
 
@@ -150,38 +176,35 @@ export default function MenuPage() {
               COFFEE
             </h2>
 
-            <div className="w-[52%] translate-x-1">
+            <div className="w-[66%]">
               <Image
-                src={groovSpecialImg}
-                alt="Vietnamese Iced Latte"
+                src={groovBiscoffImg}
+                alt="Biscoff Iced Lattee"
                 priority
                 className="h-auto w-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]"
               />
             </div>
 
-            <div className="absolute right-0 bottom-3 flex flex-col items-start gap-1.5">
+            <div className="absolute right-0 bottom-3 z-10 flex flex-col items-start gap-1.5">
               <div className="text-[12px] font-medium leading-[1.15] tracking-wide text-[#3B1A0D]">
-                <p>VIETNAMESE</p>
+                <p>BISCOFF</p>
                 <p>ICED</p>
-                <p>LATTE</p>
+                <p>LATTEE</p>
               </div>
 
               <div className="rounded-full bg-[#A65A26] px-2.5 py-1.5 shadow-sm">
                 <div className="rounded-full bg-[#4B210F] px-3.5 py-0.5 text-[11px] font-medium tracking-wide text-[#E8C5A5]">
-                  ₹295
+                  ₹335
                 </div>
               </div>
             </div>
           </div>
 
           <p className="mt-4 px-1 text-center text-[10.5px] leading-[1.45] text-[#2B170E]">
-            A Vietnamese Iced Latte is a rich, bold coffee drink inspired by
-            Vietnam&apos;s classic cà phê sữa đá. Strong brewed coffee is
-            sweetened with condensed milk, which gives it a thick, velvety
-            texture and a caramel-like sweetness. Poured over ice, it&apos;s
-            refreshing, creamy, and just strong enough to keep you going.
-            Smooth, sweet, and balanced, it&apos;s perfect for anyone who likes
-            their coffee a little indulgent.
+            A Biscoff Iced Lattee blends smooth espresso and chilled milk with
+            rich, caramelised Lotus Biscoff spread. Topped with whipped cream,
+            crushed Biscoff crumble, and a signature Lotus biscuit, it&apos;s
+            creamy, spiced, and indulgently sweet.
           </p>
         </div>
 
@@ -315,6 +338,152 @@ export default function MenuPage() {
                     </p>
                   </div>
                   <span className="shrink-0 text-[13px] font-normal tabular-nums text-[#33322E]">
+                    {item.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* COLD BREW Hero */}
+        <div
+          className="-mx-3 mt-0 px-4 py-7 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          style={{
+            backgroundColor: "#E2A610",
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperCrease'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperCrease)' opacity='0.14'/%3E%3C/svg%3E"), linear-gradient(145deg, #F0BA24 0%, #D99708 55%, #E7AE18 100%)`,
+          }}
+        >
+          {/* Giant COLD */}
+          <h2
+            className="font-block w-full text-center text-[clamp(5.2rem,36vw,9.5rem)] leading-[0.8] tracking-[0.02em] text-[#D85A00] select-none pointer-events-none"
+            style={{
+              textShadow: "2px 3px 0px rgba(135, 48, 0, 0.35)",
+            }}
+          >
+            COLD
+          </h2>
+
+          <div className="mt-3 flex items-start gap-3">
+            {/* Left: Cream paper backing + Cold Brew glass + Star ₹285 */}
+            <div className="relative w-[54%] shrink-0 pt-1 pb-2">
+              <div className="absolute inset-x-0 top-3 bottom-4 bg-[#EFE6C5] shadow-[0_4px_12px_rgba(0,0,0,0.18)]" />
+              <div className="relative z-10 px-0.5">
+                <Image
+                  src={groovColdBrewImg}
+                  alt="Passion Fruit Cold Brew Tonic"
+                  className="h-auto w-full object-contain select-none pointer-events-none drop-shadow-[0_0_4px_rgba(255,255,255,0.95)]"
+                />
+              </div>
+
+              {/* 5-pointed yellow star price badge */}
+              <div className="pointer-events-none absolute -right-2 bottom-5 z-20 flex items-center justify-center rotate-12">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="h-16 w-16 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)]"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points="50,2 63,35 98,35 70,57 80,92 50,71 20,92 30,57 2,35 37,35"
+                    fill="#EAD55B"
+                  />
+                </svg>
+                <span className="font-menu absolute text-[11px] font-semibold text-[#222222] -rotate-12">
+                  ₹285
+                </span>
+              </div>
+            </div>
+
+            {/* Right: BREWS + Subtitle + Description */}
+            <div className="flex min-w-0 flex-1 flex-col pt-1">
+              <h3
+                className="font-block text-[clamp(2.4rem,13vw,3.65rem)] leading-[0.84] tracking-[-0.01em] text-[#F4ECC7] select-none"
+                style={{
+                  textShadow: "2px 2px 0px rgba(150, 95, 0, 0.3)",
+                }}
+              >
+                BREWS
+              </h3>
+
+              <p
+                className="font-display mt-1 whitespace-nowrap text-[9.5px] font-bold tracking-[0.04em] text-[#4A1C07] sm:text-[11px]"
+                style={{
+                  textShadow: "1.5px 1.5px 0px #D85A00",
+                }}
+              >
+                COLD BREW TONIC
+              </p>
+
+              <p className="font-menu mt-2 text-[10px] leading-[1.4] text-white/95 sm:text-[11px]">
+                Passion Fruit Cold Brew Tonic. A refreshing blend of bold cold
+                brew coffee, sparkling tonic water, and tangy passion fruit.
+                Fruity, bubbly, and perfectly balanced with a bittersweet coffee
+                finish. Every sip delivers a refreshing balance of sweetness and
+                zing.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* COLD BREW Menu Card */}
+        <div
+          className="relative -mx-3 mt-0 overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
+          style={{
+            backgroundColor: "#D6D6D6",
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px), repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, rgba(0,0,0,0.04) 1px, rgba(0,0,0,0.04) 2px), linear-gradient(135deg, #CFCFCF 0%, #ECECEC 40%, #BDBDBD 75%, #E3E3E3 100%)",
+            backgroundSize: "52px 52px, 52px 52px, 100% 100%, 100% 100%",
+          }}
+        >
+          {/* Left wavy disco-mosaic accent */}
+          <svg
+            viewBox="0 0 110 320"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute top-0 left-0 h-full w-[22%]"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="discoMosaic"
+                width="16"
+                height="16"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="16" height="16" fill="#18181b" />
+                <rect x="1" y="1" width="6" height="6" fill="#e4e4e7" />
+                <rect x="9" y="1" width="6" height="6" fill="#52525b" />
+                <rect x="1" y="9" width="6" height="6" fill="#71717a" />
+                <rect x="9" y="9" width="6" height="6" fill="#fafafa" />
+              </pattern>
+            </defs>
+            <path
+              d="M0 0 L95 0 C72 65, 30 130, 38 190 C44 235, 92 250, 105 320 L0 320 Z"
+              fill="url(#discoMosaic)"
+              stroke="#09090b"
+              strokeWidth="4"
+            />
+          </svg>
+
+          <div className="relative z-10 py-7 pr-4 pl-[25%]">
+            <h3 className="font-display mb-5 text-center text-lg font-bold tracking-wide text-[#2A2A2A]">
+              COLD BREWS
+            </h3>
+
+            <div className="flex flex-col gap-4">
+              {coldBrewItems.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <p className="text-[15px] font-medium leading-tight text-[#222222]">
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 text-[10px] italic leading-snug text-[#333333]">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[13px] font-normal tabular-nums text-[#222222]">
                     {item.price}
                   </span>
                 </div>
