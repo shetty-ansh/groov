@@ -19,12 +19,12 @@ export default function LandingExperience() {
     setIsTransitioning(true);
 
     timeoutRef.current = setTimeout(() => {
-      router.push("/menu");
+      router.push("/menu/drinks");
     }, 1500);
   }, [router]);
 
   useEffect(() => {
-    router.prefetch("/menu");
+    router.prefetch("/menu/drinks");
 
     const handleWheel = (e: WheelEvent) => {
       if (e.deltaY > 8) {
