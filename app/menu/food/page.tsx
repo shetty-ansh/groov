@@ -37,6 +37,7 @@ const foodItems = [
   },
   {
     lines: ["TRUFFLE", "PARMESAN"],
+    headlineSize: "text-[clamp(2.75rem,20.5vw,5rem)] whitespace-nowrap",
     label: "Truffle Parmesan Fries",
     description: "Rich truffle essence and garlic with freshly grated parmesan.",
     price: "₹305",
@@ -70,13 +71,13 @@ export default function MenuFoodPage() {
     <main
       className="flex min-h-dvh w-full flex-col items-center overflow-x-hidden text-black"
       style={{
-        backgroundColor: "#E2E2E4",
-        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='greySandpaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25  0 0 0 0 0.25  0 0 0 0 0.25  0.85 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23greySandpaper)' opacity='0.24'/%3E%3C/svg%3E"), linear-gradient(160deg, #EAEAEB 0%, #D8D8DB 55%, #E3E3E5 100%)`,
+        backgroundColor: "#C4C4C9",
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='greySandpaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0.85 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23greySandpaper)' opacity='0.26'/%3E%3C/svg%3E"), linear-gradient(160deg, #CECED2 0%, #B6B6BC 55%, #C6C6CB 100%)`,
       }}
     >
       <MenuNavbar />
 
-      <section className="w-full max-w-[430px] px-4 pt-0 pb-16">
+      <section className="w-full max-w-[430px] px-4 pt-24 pb-16">
         {/* Items */}
         <div className="flex flex-col">
           {foodItems.map((item, index) => {
@@ -158,7 +159,13 @@ export default function MenuFoodPage() {
                       </div>
                     </div>
 
-                    <p className="font-menu text-[11px] leading-[1.4] font-medium text-[#2B170E]">
+                    <p
+                      className={`font-menu text-[11px] leading-[1.4] font-semibold ${
+                        item.priceBelow
+                          ? "text-[#2B170E]"
+                          : "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]"
+                      }`}
+                    >
                       {item.description}
                     </p>
                   </div>
