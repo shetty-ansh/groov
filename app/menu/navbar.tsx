@@ -37,15 +37,21 @@ export default function MenuNavbar() {
   const isWhite = pathname === "/menu/reserves" && isPastHero;
 
   return (
-    <div
-      className={`fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-200 ${
-        !isScrolled
-          ? "bg-transparent"
-          : isWhite
-            ? "bg-black/20 backdrop-blur-md border-b border-white/10"
-            : "bg-white/25 backdrop-blur-md border-b border-black/5"
-      }`}
-    >
+    <div className="fixed top-0 left-0 right-0 z-50 w-full">
+      <div
+        className={`pointer-events-none absolute inset-x-0 top-0 -bottom-3 -z-10 transition-opacity duration-200 ${
+          !isScrolled
+            ? "opacity-0"
+            : isWhite
+              ? "bg-black/12 backdrop-blur-sm opacity-100"
+              : "bg-white/15 backdrop-blur-sm opacity-100"
+        }`}
+        style={{
+          maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 55%, transparent 100%)",
+        }}
+      />
       <header
         className={`flex w-full items-center justify-center overflow-hidden bg-transparent px-4 transition-all duration-200 ${
           isScrolled ? "h-0 opacity-0" : "h-14 opacity-100"

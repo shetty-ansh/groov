@@ -533,7 +533,7 @@ export default function MenuDrinksPage() {
               <span className="block">CHOCOLATE</span>
             </h2>
 
-            <div className="relative z-10 -mt-10 mb-4 w-full">
+            <div className="relative z-10 -mt-16 mb-4 w-full">
               <Image
                 src={groovHotChocolateImg}
                 alt="GROOV HQ Hot Chocolate"
