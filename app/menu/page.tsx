@@ -35,14 +35,40 @@ const icedBrewItems = [
     description: "Iced latte with rich, caramelised Biscoff.",
     price: "₹335",
   },
+  {
+    name: "Vietnamese Iced Lattee",
+    description:
+      "Bold brewed coffee with condensed milk over ice, smooth and caramel-sweet.",
+    price: "₹295",
+  },
 ];
 
 const hotCupsItems = [
-  { name: "Americano", price: "₹185" },
-  { name: "Cappuccino", price: "₹235" },
-  { name: "Espresso Shot", price: "₹135" },
-  { name: "Latte", price: "₹235" },
-  { name: "Mocha", price: "₹285" },
+  {
+    name: "Americano",
+    description: "Rich espresso with hot water.",
+    price: "₹185",
+  },
+  {
+    name: "Cappuccino",
+    description: "Espresso with steamed milk and milk foam.",
+    price: "₹235",
+  },
+  {
+    name: "Espresso Shot",
+    description: "A concentrated shot of freshly brewed coffee.",
+    price: "₹135",
+  },
+  {
+    name: "Latte",
+    description: "Espresso blended with steamed milk.",
+    price: "₹235",
+  },
+  {
+    name: "Mocha",
+    description: "Espresso, steamed milk and rich chocolate.",
+    price: "₹285",
+  },
 ];
 
 const matchaFlavours = [
@@ -71,6 +97,11 @@ const matchaFlavours = [
     description: "ceremonial matcha cloud, sweet coconut water, ice",
     price: "₹335",
   },
+  {
+    name: "Mint Matcha",
+    description: "ceremonial matcha, mint syrup, milk, ice",
+    price: "₹305",
+  },
 ];
 
 const coldBrewItems = [
@@ -96,6 +127,12 @@ const coldBrewItems = [
       "A fizzy blend of Diet Coke, bold cold brew and fresh lime juice",
     price: "₹285",
   },
+  {
+    name: "Passionfruit Cold Brew Tonic",
+    description:
+      "Bold cold brew coffee, sparkling tonic water, and tangy passion fruit.",
+    price: "₹285",
+  },
 ];
 
 const reserveMenuImages = [
@@ -119,7 +156,7 @@ function Paperclip() {
     <svg
       viewBox="0 0 80 28"
       fill="none"
-      className="h-5 w-14 shrink-0 -ml-3 drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]"
+      className="h-5 w-14 shrink-0 -ml-6 -rotate-[10deg] drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]"
       aria-hidden="true"
     >
       <path
@@ -173,21 +210,20 @@ export default function MenuPage() {
       {/* Section 1: DRINKS (GROOV Special) */}
       <section
         id="drinks"
-        className="w-full max-w-[430px] px-3 pt-2 pb-12"
+        className="w-full max-w-[430px] px-3 pt-2 pb-0"
       >
         <div className="flex flex-col items-center">
-          <div className="relative mt-2 flex w-full items-center justify-center">
+          <div className="relative flex w-full flex-col items-center pt-2">
             <h2
-              className="font-block absolute left-1 top-1/2 -translate-y-1/2 text-5xl tracking-[0.04em] text-[#462112] select-none pointer-events-none sm:text-6xl"
+              className="font-block w-full text-center text-[clamp(3.6rem,34vw,6.75rem)] leading-[0.82] tracking-[-0.02em] text-[#462112] select-none pointer-events-none"
               style={{
-                writingMode: "vertical-rl",
-                textShadow: "-3px 3px 0px #A65A26",
+                textShadow: "3px 3px 0px #A65A26",
               }}
             >
               COFFEE
             </h2>
 
-            <div className="w-[66%]">
+            <div className="relative z-10 -mt-8 w-[60%] -translate-x-6">
               <Image
                 src={groovBiscoffImg}
                 alt="Biscoff Iced Lattee"
@@ -196,8 +232,8 @@ export default function MenuPage() {
               />
             </div>
 
-            <div className="absolute right-0 bottom-3 z-10 flex flex-col items-start gap-1.5">
-              <div className="text-[12px] font-medium leading-[1.15] tracking-wide text-[#3B1A0D]">
+            <div className="absolute right-1 bottom-4 z-20 flex flex-col items-start gap-1.5">
+              <div className="text-[12px] font-semibold leading-[1.15] tracking-wide text-white">
                 <p>BISCOFF</p>
                 <p>ICED</p>
                 <p>LATTEE</p>
@@ -219,57 +255,65 @@ export default function MenuPage() {
           </p>
         </div>
 
-        {/* ICED BREW & HOT CUPS */}
+        {/* ICED BREWS Card */}
         <div
-          className="font-menu mt-8 flex flex-col gap-7 rounded-sm px-5 py-6 text-[#4B2C1B] shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
+          className="font-menu mt-8 rounded-sm px-5 py-6 text-[#4B2C1B] shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
           style={paperTextureStyle}
         >
-          {/* ICED BREW */}
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Paperclip />
-              <h3 className="text-2xl font-medium tracking-wide text-[#4B2C1B]">
-                ICED BREW
-              </h3>
-            </div>
-
-            <div className="flex flex-col gap-3.5">
-              {icedBrewItems.map((item) => (
-                <div key={item.name} className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[17px] font-medium leading-tight">
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-[#4B2C1B]/90">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="shrink-0 text-[15px] font-normal tabular-nums">
-                    {item.price}
-                  </span>
-                </div>
-              ))}
-            </div>
+          <div className="mb-4 flex items-center gap-0.5">
+            <Paperclip />
+            <h3 className="font-display whitespace-nowrap text-l font-bold tracking-[0.06em] text-[#4B2C1B] drop-shadow-[0_1px_2px_rgba(75,44,27,0.28)] sm:text-2xl">
+              ICED COFFEES
+            </h3>
           </div>
 
-          {/* HOT CUPS */}
-          <div className="pt-2">
-            <h3 className="mb-4 text-2xl font-medium tracking-wide text-[#4B2C1B]">
-              HOT CUPS
-            </h3>
-
-            <div className="flex flex-col gap-3.5">
-              {hotCupsItems.map((item) => (
-                <div key={item.name} className="flex items-center justify-between gap-4">
-                  <p className="text-[17px] font-medium leading-tight">
+          <div className="flex flex-col gap-3.5">
+            {icedBrewItems.map((item) => (
+              <div key={item.name} className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[17px] font-semibold leading-tight">
                     {item.name}
                   </p>
-                  <span className="shrink-0 text-[15px] font-normal tabular-nums">
-                    {item.price}
-                  </span>
+                  <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#4B2C1B]/90">
+                    {item.description}
+                  </p>
                 </div>
-              ))}
-            </div>
+                <span className="shrink-0 text-[15px] font-semibold tabular-nums">
+                  {item.price}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* HOT CUPS Card */}
+        <div
+          className="font-menu mt-6 rounded-sm px-5 py-6 text-[#4B2C1B] shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
+          style={paperTextureStyle}
+        >
+          <div className="mb-4 flex items-center gap-0.5">
+            <Paperclip />
+            <h3 className="font-display whitespace-nowrap text-xl font-bold tracking-[0.06em] text-[#4B2C1B] drop-shadow-[0_1px_2px_rgba(75,44,27,0.28)] sm:text-2xl">
+              HOT CUPS
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            {hotCupsItems.map((item) => (
+              <div key={item.name} className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[17px] font-semibold leading-tight">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#4B2C1B]/90">
+                    {item.description}
+                  </p>
+                </div>
+                <span className="shrink-0 text-[15px] font-semibold tabular-nums">
+                  {item.price}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -286,13 +330,26 @@ export default function MenuPage() {
               MATCHA
             </h2>
 
-            {/* Matcha glass overlapping MATCHA */}
-            <div className="relative z-10 -mt-16 w-[88%]">
+            {/* Matcha glass overlapping MATCHA (on right) */}
+            <div className="relative z-10 -mt-16 w-[68%] translate-x-6">
               <Image
                 src={groovMatchaHeroImg}
                 alt="Mint Matcha"
                 className="h-auto w-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]"
               />
+            </div>
+
+            <div className="absolute left-1 bottom-4 z-20 flex flex-col items-start gap-1.5">
+              <div className="text-[12px] font-semibold leading-[1.15] tracking-wide text-[#2A3314]">
+                <p>MINT</p>
+                <p>MATCHA</p>
+              </div>
+
+              <div className="rounded-full bg-[#434E24] px-2.5 py-1.5 shadow-sm">
+                <div className="rounded-full bg-[#232A10] px-3.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#E4F0C2]">
+                  ₹305
+                </div>
+              </div>
             </div>
           </div>
 
@@ -307,14 +364,14 @@ export default function MenuPage() {
 
         {/* Matcha Flavours Stamp Card */}
         <div
-          className="-mx-3 mt-8 px-4 py-6 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          className="-mx-3 mt-8 px-4 py-8 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
           style={{
             background:
               "radial-gradient(circle at 20% 25%, #A4B963 0%, #7C9243 45%, #55682B 100%)",
           }}
         >
           <div
-            className="relative px-6 py-7 text-[#2E2D29]"
+            className="relative px-6 py-12 text-[#2E2D29]"
             style={{
               backgroundColor: "#D6D6D6",
               backgroundImage:
@@ -330,25 +387,25 @@ export default function MenuPage() {
               WebkitMaskComposite: "source-in",
             }}
           >
-            <h3 className="mb-5 text-2xl font-bold tracking-tight text-[#33322E]">
-              Flavours
+            <h3 className="mb-7 text-3xl font-extrabold tracking-tight text-[#33322E] drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
+              Other Flavours
             </h3>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               {matchaFlavours.map((item) => (
                 <div
                   key={item.name}
                   className="flex items-start justify-between gap-3"
                 >
                   <div>
-                    <p className="text-[16px] font-medium leading-tight text-[#2E2D29]">
+                    <p className="text-[16px] font-semibold leading-tight text-[#2E2D29]">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-[10.5px] italic leading-snug text-[#3E3D39]">
+                    <p className="mt-1 text-[10.5px] font-medium italic leading-snug text-[#3E3D39]">
                       {item.description}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[13px] font-normal tabular-nums text-[#33322E]">
+                  <span className="shrink-0 text-[13px] font-semibold tabular-nums text-[#33322E]">
                     {item.price}
                   </span>
                 </div>
@@ -362,28 +419,38 @@ export default function MenuPage() {
           className="-mx-3 mt-0 px-4 py-7 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
           style={{
             backgroundColor: "#E2A610",
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperCrease'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperCrease)' opacity='0.14'/%3E%3C/svg%3E"), linear-gradient(145deg, #F0BA24 0%, #D99708 55%, #E7AE18 100%)`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sandpaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.78  0 0 0 0 0.24  0 0 0 0 0  0.9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sandpaper)' opacity='0.32'/%3E%3C/svg%3E"), linear-gradient(145deg, #F0BA24 0%, #D99708 55%, #E7AE18 100%)`,
           }}
         >
-          {/* Giant COLD */}
-          <h2
-            className="font-block w-full text-center text-[clamp(5.2rem,36vw,9.5rem)] leading-[0.8] tracking-[0.02em] text-[#D85A00] select-none pointer-events-none"
-            style={{
-              textShadow: "2px 3px 0px rgba(135, 48, 0, 0.35)",
-            }}
-          >
-            COLD
-          </h2>
+          {/* Giant COLD with overlapping smaller BREWS */}
+          <div className="relative flex flex-col items-center">
+            <h2
+              className="font-block w-full origin-center scale-x-110 text-center text-[clamp(6rem,42vw,11rem)] leading-[0.78] tracking-[0.03em] text-[#D85A00] select-none pointer-events-none"
+              style={{
+                textShadow: "2px 3px 0px rgba(135, 48, 0, 0.35)",
+              }}
+            >
+              COLD
+            </h2>
 
-          <div className="mt-3 flex items-start gap-3">
-            {/* Left: Cream paper backing + Cold Brew glass + Star ₹285 */}
-            <div className="relative w-[54%] shrink-0 pt-1 pb-2">
-              <div className="absolute inset-x-0 top-3 bottom-4 bg-[#EFE6C5] shadow-[0_4px_12px_rgba(0,0,0,0.18)]" />
-              <div className="relative z-10 px-0.5">
+            <h3
+              className="font-block relative z-10 -mt-6 origin-center scale-x-105 text-center text-[clamp(2.5rem,14vw,3.75rem)] leading-[0.84] tracking-[0.06em] text-[#F4ECC7] select-none pointer-events-none"
+              style={{
+                textShadow: "2px 2px 0px rgba(135, 48, 0, 0.35)",
+              }}
+            >
+              BREWS
+            </h3>
+          </div>
+
+          <div className="mt-3 flex items-center gap-3">
+            {/* Left: Cold Brew glass + Star ₹285 */}
+            <div className="relative w-[60%] shrink-0 pt-0 pb-1">
+              <div className="relative z-10">
                 <Image
                   src={groovColdBrewImg}
                   alt="Passion Fruit Cold Brew Tonic"
-                  className="h-auto w-full object-contain select-none pointer-events-none drop-shadow-[0_0_4px_rgba(255,255,255,0.95)]"
+                  className="h-auto w-full scale-105 object-contain select-none pointer-events-none drop-shadow-[0_4px_12px_#EFE6C5]"
                 />
               </div>
 
@@ -405,32 +472,17 @@ export default function MenuPage() {
               </div>
             </div>
 
-            {/* Right: BREWS + Subtitle + Description */}
-            <div className="flex min-w-0 flex-1 flex-col pt-1">
-              <h3
-                className="font-block text-[clamp(2.4rem,13vw,3.65rem)] leading-[0.84] tracking-[-0.01em] text-[#F4ECC7] select-none"
-                style={{
-                  textShadow: "2px 2px 0px rgba(150, 95, 0, 0.3)",
-                }}
-              >
-                BREWS
-              </h3>
-
-              <p
-                className="font-display mt-1 whitespace-nowrap text-[9.5px] font-bold tracking-[0.04em] text-[#4A1C07] sm:text-[11px]"
-                style={{
-                  textShadow: "1.5px 1.5px 0px #D85A00",
-                }}
-              >
-                COLD BREW TONIC
+            {/* Right: Drink Name + Description */}
+            <div className="flex min-w-0 flex-1 flex-col">
+              <p className="font-menu text-[11.5px] font-bold uppercase tracking-wide text-[#4A1C07] sm:text-xs">
+                Passionfruit Cold Brew Tonic
               </p>
 
-              <p className="font-menu mt-2 text-[10px] leading-[1.4] text-white/95 sm:text-[11px]">
-                Passion Fruit Cold Brew Tonic. A refreshing blend of bold cold
-                brew coffee, sparkling tonic water, and tangy passion fruit.
-                Fruity, bubbly, and perfectly balanced with a bittersweet coffee
-                finish. Every sip delivers a refreshing balance of sweetness and
-                zing.
+              <p className="font-menu mt-1.5 text-[10px] leading-[1.4] text-white/95 sm:text-[11px]">
+                A refreshing blend of bold cold brew coffee, sparkling tonic
+                water, and tangy passion fruit. Fruity, bubbly, and perfectly
+                balanced with a bittersweet coffee finish. Every sip delivers a
+                refreshing balance of sweetness and zing.
               </p>
             </div>
           </div>
@@ -475,26 +527,26 @@ export default function MenuPage() {
             />
           </svg>
 
-          <div className="relative z-10 py-7 pr-4 pl-[25%]">
-            <h3 className="font-display mb-5 text-center text-lg font-bold tracking-wide text-[#2A2A2A]">
+          <div className="relative z-10 py-12 pr-4 pl-[25%]">
+            <h3 className="font-display mb-7 text-center text-lg font-bold tracking-wide text-[#2A2A2A]">
               COLD BREWS
             </h3>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               {coldBrewItems.map((item) => (
                 <div
                   key={item.name}
                   className="flex items-start justify-between gap-3"
                 >
                   <div>
-                    <p className="text-[15px] font-medium leading-tight text-[#222222]">
+                    <p className="text-[15px] font-semibold leading-tight text-[#222222]">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-[10px] italic leading-snug text-[#333333]">
+                    <p className="mt-1 text-[10px] font-medium italic leading-snug text-[#333333]">
                       {item.description}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[13px] font-normal tabular-nums text-[#222222]">
+                  <span className="shrink-0 text-[13px] font-semibold tabular-nums text-[#222222]">
                     {item.price}
                   </span>
                 </div>
