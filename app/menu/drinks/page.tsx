@@ -2,6 +2,7 @@ import Image from "next/image";
 import groovBiscoffImg from "../../../public/GROOV_LOTUS_BISCOFF.png";
 import groovMatchaHeroImg from "../../../public/GROOV_MATCHA_HERO.png";
 import groovColdBrewImg from "../../../public/GROOV_COLD_BREW.png";
+import groovHotChocolateImg from "../../../public/GROOV_HOT_CHOCOLOATE.png";
 import MenuNavbar from "../navbar";
 
 const icedBrewItems = [
@@ -175,7 +176,7 @@ export default function MenuDrinksPage() {
     >
       <MenuNavbar />
 
-      <section className="w-full max-w-[430px] px-3 pt-2 pb-0">
+      <section className="w-full max-w-[430px] px-3 pt-24 pb-0">
         {/* COFFEE Hero */}
         <div className="flex flex-col items-center">
           <div className="relative flex w-full flex-col items-center pt-2">
@@ -510,6 +511,47 @@ export default function MenuDrinksPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* HOT CHOCOLATE Section */}
+        <div
+          className="-mx-3 mt-0 px-4 py-10 text-[#F5E6D3] shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          style={{
+            backgroundColor: "#8C5E3C",
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='ochreGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85  0 0 0 0 0.65  0 0 0 0 0.25  0.75 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ochreGrain)' opacity='0.26'/%3E%3C/svg%3E"), linear-gradient(155deg, #A3714D 0%, #835535 55%, #966644 100%)`,
+          }}
+        >
+          <div className="flex flex-col items-center">
+            <h2
+              className="font-block flex w-full flex-col gap-2.5 text-center text-[clamp(3rem,21vw,5.4rem)] leading-[0.88] tracking-[0.01em] text-[#F5E6D3] select-none pointer-events-none"
+              style={{
+                textShadow: "3px 3px 0px #3D2111",
+              }}
+            >
+              <span className="block text-[#DFC7AC]">HOT-HOT</span>
+              <span className="block">CHOCOLATE</span>
+            </h2>
+
+            <div className="relative z-10 -mt-10 mb-4 w-full">
+              <Image
+                src={groovHotChocolateImg}
+                alt="GROOV HQ Hot Chocolate"
+                className="h-auto w-full scale-115 object-contain select-none pointer-events-none"
+              />
+
+              <div className="absolute right-1 bottom-2 z-20 rounded-full bg-[#5A351E] px-2.5 py-1.5 shadow-sm">
+                <div className="rounded-full bg-[#3D2111] px-4 py-0.5 text-[12px] font-semibold tracking-wide text-[#F5E6D3]">
+                  ₹335
+                </div>
+              </div>
+            </div>
+
+            <p className="font-menu relative z-20 mt-2 w-full px-2 text-left text-[11px] font-semibold leading-[1.45] text-[#F5E6D3]">
+              Rich, velvety melted chocolate whisked into steamed milk, served
+              warm in our signature GROOV HQ cup. Thick, comforting, and deeply
+              indulgent.
+            </p>
           </div>
         </div>
       </section>
