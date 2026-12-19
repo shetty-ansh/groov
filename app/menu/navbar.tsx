@@ -27,11 +27,11 @@ export default function MenuNavbar() {
         </Link>
       </header>
 
-      <nav className="font-display mx-auto flex w-full max-w-[430px] items-center justify-center gap-2 bg-transparent px-2 pt-0 pb-4 text-[11px] font-bold tracking-[0.08em] whitespace-nowrap text-black sm:gap-3 sm:text-sm">
+      <nav className="font-display mx-auto flex w-full max-w-[430px] items-center justify-between bg-transparent px-4 pt-0 pb-4 text-[clamp(0.85rem,3.8vw,1.1rem)] font-bold tracking-[0.08em] whitespace-nowrap text-black">
         {navLinks.map((item, idx) => {
           const isActive = pathname === item.href;
           return (
-            <span key={item.href} className="flex items-center gap-2 sm:gap-3">
+            <div key={item.href} className="contents">
               {idx > 0 && (
                 <span className="text-neutral-500 font-normal select-none">
                   |
@@ -45,7 +45,7 @@ export default function MenuNavbar() {
               >
                 {item.label}
               </Link>
-            </span>
+            </div>
           );
         })}
       </nav>
